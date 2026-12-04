@@ -18,7 +18,20 @@ defmodule Aoc2026.Day03 do
   end
 
   def part2(input) do
-    input |> then(fn _data -> :todo end)
+    lines = String.split(input, ~r/\r?\n/, trim: true)
+    trees = parse(lines)
+    list = Enum.to_list(trees)
+
+    for {row, col} <- list,
+        {b_row, b_col} <- list,
+        step_row = b_row - row,
+        step_col = b_col - col,
+        step_row >= 1 and step_col >= 0,
+        {row + step_row + step_col, col + step_col - step_row} in trees,
+        {row + step_col, col - step_row} in trees,
+        reduce: 0 do
+      acc -> acc + 1
+    end
   end
 
   defp parse(lines) do
